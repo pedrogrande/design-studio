@@ -1,0 +1,23 @@
+{
+	"name": "@agent-design/api",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"build": "wrangler build",
+		"deploy": "wrangler deploy",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@agent-design/db": "workspace:*",
+		"@agent-design/shared": "workspace:*",
+		"drizzle-orm": "^0.43.0",
+		"hono": "^4.12.0"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.0.0",
+		"typescript": "^6.0.2",
+		"wrangler": "^4.81.1"
+	}
+}

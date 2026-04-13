@@ -1,0 +1,9 @@
+name = "agent-design-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/agent_design"
+# AI_SERVICE_URL = "http://localhost:8787"
+AI_SERVICE_URL="http://localhost:8000"

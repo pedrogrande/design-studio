@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpecEditor from '../../components/spec/SpecEditor';
+import { api } from '../../lib/api';
+
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect('/');
+}
+
+let specName = 'Agent Spec';
+try {
+  const spec = await api.specs.get(id);
+  specName = spec.name;
+} catch {
+  // Fall back to generic title
+}
+---
+
+<BaseLayout title={specName}>
+  <SpecEditor specId={id} client:load />
+</BaseLayout>

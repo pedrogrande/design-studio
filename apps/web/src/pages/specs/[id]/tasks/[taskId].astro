@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { TaskDetail } from '../../../../components/spec/TaskDetail';
+import { api } from '../../../../lib/api';
+
+const { id, taskId } = Astro.params;
+
+if (!id || !taskId) {
+  return Astro.redirect('/');
+}
+
+let specName = 'Spec';
+try {
+  const spec = await api.specs.get(id);
+  specName = spec.name;
+} catch {
+  // Fall back to generic title
+}
+---
+
+<BaseLayout title={`Task — ${specName}`}>
+  <div class="mb-4">
+    <a href={`/specs/${id}/tasks`} class="text-sm text-blue-600 hover:underline">
+      ← Back to tasks
+    </a>
+  </div>
+  <TaskDetail specId={id} taskId={taskId} client:load />
+</BaseLayout>

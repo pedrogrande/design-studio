@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { api } from '../lib/api';
+import SpecList from '../components/dashboard/SpecList';
+
+let specs: Awaited<ReturnType<typeof api.specs.list>> = [];
+let fetchError = '';
+
+try {
+  specs = await api.specs.list();
+} catch (err) {
+  fetchError = err instanceof Error ? err.message : 'Failed to load specs';
+}
+---
+
+<BaseLayout title="Dashboard">
+  {fetchError ? (
+    <div class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+      <p>Could not load specs: {fetchError}</p>
+      <p class="text-sm mt-1">Is the API running at {import.meta.env.PUBLIC_API_URL}?</p>
+    </div>
+  ) : (
+    <SpecList specs={specs} client:load />
+  )}
+</BaseLayout>

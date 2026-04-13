@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CreateSpecForm from '../../components/spec/CreateSpecForm';
+---
+
+<BaseLayout title="New Spec">
+  <div class="max-w-2xl">
+    <h1 class="text-2xl font-bold mb-6">Create New Agent Spec</h1>
+    <CreateSpecForm client:load />
+  </div>
+</BaseLayout>
